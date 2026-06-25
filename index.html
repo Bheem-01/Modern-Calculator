@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-wrapper">
+        <div class="calculator">
+            <h1 class="calculator-title">Calculator</h1>
+            <div class="display-container">
+                <div class="previous-operand" id="previousOperand"></div>
+                <div class="current-operand" id="currentOperand">0</div>
+            </div>
+            
+            <div class="buttons-grid">
+                <button class="btn btn-clear" data-action="clear">AC</button>
+                <button class="btn btn-operator" data-action="delete">DEL</button>
+                <button class="btn btn-operator" data-operator="%">%</button>
+                <button class="btn btn-operator" data-operator="÷">÷</button>
+
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operator" data-operator="×">×</button>
+
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operator" data-operator="-">-</button>
+
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-operator" data-operator="+">+</button>
+
+                <button class="btn btn-number btn-zero" data-number="0">0</button>
+                <button class="btn btn-number" data-number=".">.</button>
+                <button class="btn btn-equals" data-action="calculate">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+<!------------------------------------------------------------------------------------------------ -->
+<!-- <div class="calculator-wrapper"> and <div class="calculator">:
+containers used to center and style the calculator; provide targets
+for layout, max-width, padding, and background styles in CSS. -->
+<!-- <h1 class="calculator-title">Calculator</h1>: page/section 
+ title; styled by CSS. -->
+
+<!-- Buttons grid
+
+<div class="buttons-grid">: uses CSS grid to lay out buttons in rows/columns.
+
+Buttons are grouped by roles using classes and data attributes:
+
+class="btn btn-number" with data-number="X": numeric and decimal buttons; JS reads data-number to append digits.
+class="btn btn-operator" with data-operator="...": operator buttons (+, -, ×, ÷, %); JS reads data-operator to choose operation.
+class="btn btn-clear" data-action="clear": AC button — clears all state.
+class="btn btn-operator" data-action="delete": DEL button — deletes last digit. (Note: this is an operator-styled element but uses data-action for a different behavior.)
+class="btn btn-equals" data-action="calculate": equals button — triggers calculation.
+btn-zero is a helper class (class="btn btn-number btn-zero") to make the "0" span two grid columns via CSS.
+Why data attributes: they let JavaScript select buttons generically (querySelectorAll('[data-number]')) and react to clicks without encoding behavior into IDs. -->

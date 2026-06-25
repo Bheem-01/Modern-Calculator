@@ -1,0 +1,295 @@
+.display{
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    padding: 25px;
+    margin-bottom: 20px;
+    font-size: 25px;
+    text-align: right;
+
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.calculator {
+    background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calculator-title {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.display-container {
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    text-align: right;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 18px;
+    min-height: 24px;
+    font-weight: 500;
+}
+
+.current-operand {
+    color: #667eea;
+    font-size: 42px;
+    font-weight: 700;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    padding: 18px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-number {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-number:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(102, 126, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-number:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3),
+                inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-operator {
+    background: linear-gradient(135deg, #667eea 0%, #5568d3 100%);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-operator:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(102, 126, 234, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, #7a8ef5 0%, #6577e0 100%);
+}
+
+.btn-operator:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3),
+                inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-clear {
+    background: linear-gradient(135deg, #f74c6d 0%, #d63449 100%);
+    box-shadow: 0 8px 16px rgba(247, 76, 109, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    grid-column: span 1;
+}
+
+.btn-clear:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(247, 76, 109, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, #ff5a7f 0%, #e84460 100%);
+}
+
+.btn-clear:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(247, 76, 109, 0.3);
+}
+
+.btn-equals {
+    background: linear-gradient(135deg, #00d084 0%, #00b86b 100%);
+    box-shadow: 0 8px 16px rgba(0, 208, 132, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    grid-column: span 1;
+    font-size: 20px;
+}
+
+.btn-equals:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 208, 132, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, #00e59a 0%, #00c87d 100%);
+}
+
+.btn-equals:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 208, 132, 0.3);
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 20px;
+    }
+
+    .buttons-grid {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .current-operand {
+        font-size: 32px;
+    }
+
+    .calculator-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+.container{
+    /* box-shadow:inset 0 0 10px #000000; */
+    padding: 10px;
+    /* max-width:1100px; */
+    margin: 0 auto;
+    border: 1px solid #000000;
+}
+
+#oper{
+    background-color:#EF3B33; 
+    color: #8E0D3C;
+    border-radius: 5px;
+    padding: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 60px;
+    height: 60px;
+}
+
+#num{
+    width: 60px;
+    height: 60px;                                                                                                                                                                                                       
+    border-radius: 5px;
+    padding: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    transition: smooth 0.3s;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+   
+}
+
+/* ----------------------------------------------------------------------
+Selector: * resets margin/padding and sets box-sizing: border-box for predictable sizing.
+body: gradient background, center page with flexbox, global font-family and padding.
+Layout & container
+
+.calculator-wrapper and .calculator: constrain max width, apply container gradient, rounded corners (border-radius), padding and layered box-shadow for depth.
+.calculator-title: typography for header.
+Display area
+
+.display-container: inner gradient, border-radius, padding, inset shadow for recessed effect, text-align: right for standard calculator alignment.
+.previous-operand / .current-operand: lighter small text vs large emphasized current value; current-operand uses larger font-size and accent color.
+Grid & spacing
+
+.buttons-grid: CSS Grid with grid-template-columns: repeat(4, 1fr) and gap to create evenly spaced buttons.
+.btn-zero { grid-column: span 2; } makes the 0 button wider by spanning two columns.
+Button base styling
+
+.btn: common look — padding, font-size, rounded corners, no default borders, pointer cursor, transition (cubic-bezier) for smooth changes, position: relative and overflow: hidden to host the pseudo-element sheen.
+text-shadow and subtle shadows improve legibility on gradients.
+Sheen / hover effect (dynamic visual)
+
+.btn::before creates a translucent strip positioned off-screen (left: -100%) and slides across on hover (left: 100%). This gives a moving sheen when hovering — purely CSS animation triggered by :hover.
+Combined with transition, it looks smooth and dynamic without JS.
+Hover / Active transforms
+
+.btn-number:hover, .btn-operator:hover, .btn-equals:hover, etc. use transform: translateY(-2px) and stronger box-shadow on hover to simulate lift.
+:active removes the translate and reduces the shadow to simulate press feedback.
+These are CSS-only dynamic states that respond to user interaction automatically.
+Color-coded variants
+
+.btn-number, .btn-operator, .btn-clear, .btn-equals each define distinct background gradients and shadows so operators/equals/clear visually stand out.
+These variant classes are hooks JS can toggle if you want stateful styling (e.g., active operator).
+Transitions & performance
+
+Transitions use a cubic-bezier easing for natural motion and only animate properties that are GPU-friendly (transform, left for pseudo-element, shadow changes) to keep animations smooth.
+Responsive adjustments
+
+@media (max-width: 480px) reduces padding, font-size and gap so the calculator remains usable on small screens.
+How JavaScript enables additional dynamic styling
+
+HTML uses data-* attributes (data-number, data-operator, data-action) so JS can bind behavior without hard-coded IDs.
+JS-driven dynamic styles you can implement:
+Add/remove an active or selected class on operator buttons to highlight the chosen operator (CSS: .btn-operator.active { box-shadow: ...; transform: ... }).
+Toggle a dark/light theme by switching a class on .calculator or setting CSS variables (--bg, --accent) on :root or the container, then update those variables via JS for theme switching.
+Use button.classList.add('pressed') on mousedown and remove on mouseup to create custom press animations beyond :active (helpful for keyboard-triggered presses).
+Update .current-operand text content from JS; CSS uses font-size/color so visual state updates instantly.
+Add aria-pressed and reflect it in CSS with attribute selectors (.btn[aria-pressed="true"]) for accessible styling. */
+
+
